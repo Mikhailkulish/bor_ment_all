@@ -1,8 +1,9 @@
 from django.urls import path
-from . import views
+from .views import MainPageView
+
 
 app_name = 'main'
 
 urlpatterns = [
-    path('', views.main_page, name='main_page'),
+    path('', MainPageView.as_view(), name='main_page'),
 ]
