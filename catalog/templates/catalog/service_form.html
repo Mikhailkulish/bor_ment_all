@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% load my_tags %}
+
+{% block title %}
+    {% if object %}Редактирование услуги{% else %}Новая услуга{% endif %} — Bor Ment All
+{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="mb-4">
+            {% if object %}Редактирование услуги{% else %}Новая услуга{% endif %}
+        </h1>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="mb-3">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="{% url 'catalog:services_list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

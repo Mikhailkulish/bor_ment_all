@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% load my_tags %}
+
+{% block title %}{{ service.title }} — Bor Ment All{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="mb-3">{{ service.title }}</h1>
+
+        {% if service.image %}
+            <img src="{{ service.image.url }}" class="img-fluid rounded mb-4"
+                 alt="{{ service.title }}" style="max-height: 400px; object-fit: cover;">
+        {% endif %}
+
+        {% if service.short_description %}
+            <p class="lead">{{ service.short_description }}</p>
+        {% endif %}
+
+        <p>{{ service.description|linebreaks }}</p>
+
+        {% if service.price %}
+            <p class="fs-4 fw-bold">Цена: {{ service.price }} ₽</p>
+        {% endif %}
+
+        <a href="{% url 'catalog:services_list' %}" class="btn btn-secondary mt-3">
+            Назад к услугам
+        </a>
+    </div>
+</section>
+{% endblock %}
