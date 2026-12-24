@@ -27,7 +27,7 @@ class UserLoginForm(AuthenticationForm):
 class UserRegisterForm(UserCreationForm):
     class Meta:
         model = User
-        fields = ('email', 'password1', 'password2')
+        fields = ('email', 'avatar', 'password1', 'password2')
 
     def __init__(self, *args, **kwargs):
         super(UserRegisterForm, self).__init__(*args, **kwargs)
@@ -36,12 +36,13 @@ class UserRegisterForm(UserCreationForm):
             'class': 'form-control',
             'placeholder': 'Введите электронную почту'
         })
-
+        self.fields['avatar'].widget.attrs.update({
+            'class': 'form-control',
+        })
         self.fields['password1'].widget.attrs.update({
             'class': 'form-control',
             'placeholder': 'Введите пароль'
         })
-
         self.fields['password2'].widget.attrs.update({
             'class': 'form-control',
             'placeholder': 'Введите пароль еще раз'
