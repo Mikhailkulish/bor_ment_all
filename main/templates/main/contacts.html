@@ -15,4 +15,38 @@
         </ul>
     </div>
 </section>
+
+<section class="pb-5">
+    <div class="container">
+        <h2 class="mb-3">Как добраться</h2>
+        <p class="mb-3">
+            Наш центр находится в центральной части города, в пяти минутах ходьбы
+            от остановки «Улица проф. Преображенского». Удобно добираться на автобусе
+            № 24, троллейбусе № 4 или на личном автомобиле — рядом есть бесплатная
+            парковка для пациентов.
+        </p>
+        <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm">
+            <iframe
+                src="https://yandex.ru/map-widget/v1/?ll=37.802850%2C48.002860&z=16&text=Донецк%2C%20ул.%20проф.%20Преображенского%2C%201"
+                width="100%"
+                height="450"
+                frameborder="0"
+                allowfullscreen="true"
+                loading="lazy"
+                title="Карта проезда">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-4">Обратная связь</h2>
+        <div class="row">
+            <div class="col-md-6">
+                {% include 'main/partials/contact_form.html' %}
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

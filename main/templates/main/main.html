@@ -11,21 +11,63 @@
 
 <section class="py-5">
     <div class="container">
-        <p class="lead mb-0">
+        <p class="lead">
             Bor Ment All — клиника точной диагностики. Современное оборудование,
-            опытные врачи и быстрые результаты обследований. Запишитесь на обследование, чтобы получить результаты для постановки диагноза и эффективного лечения.
+            опытные врачи и быстрые результаты обследований.
         </p>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <h2 class="mb-4">Разделы сайта</h2>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <a href="#" class="btn btn-outline-primary w-100 py-3">
+                    Услуги
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="{% url 'main:about' %}" class="btn btn-outline-primary w-100 py-3">
+                    О компании
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="#" class="btn btn-outline-primary w-100 py-3">
+                    Врачи
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="{% url 'main:contacts' %}" class="btn btn-outline-primary w-100 py-3">
+                    Контакты
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="#" class="btn btn-outline-primary w-100 py-3">
+                    Личный кабинет
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="{% url 'main:contacts' %}" class="btn btn-primary w-100 py-3">
+                    Обратная связь
+                </a>
+            </div>
+        </div>
     </div>
 </section>
 
 <section class="py-5 bg-light">
     <div class="container">
-        <h2 class="mb-4">Обратная связь</h2>
-        <div class="row">
-            <div class="col-md-6">
-                {% include 'main/partials/contact_form.html' %}
-            </div>
-        </div>
+        <h2 class="mb-3">Контактная информация</h2>
+        <ul class="list-unstyled mb-3">
+            <li class="mb-2"><strong>Телефон:</strong> +7 (949) 000-00-00</li>
+            <li class="mb-2"><strong>Email:</strong> info@bormentall.ru</li>
+            <li class="mb-2"><strong>Адрес:</strong>
+                Донецкая Народная Республика, г. Донецк, ул. проф. Преображенского, д. 1</li>
+        </ul>
+        <a href="{% url 'main:contacts' %}" class="btn btn-outline-secondary">
+            Подробнее на странице контактов
+        </a>
     </div>
 </section>
 {% endblock %}
