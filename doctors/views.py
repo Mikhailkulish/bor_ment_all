@@ -1,12 +1,8 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
-from django.views.generic import (
-    CreateView,
-    DeleteView,
-    DetailView,
-    ListView,
-    UpdateView,
-)
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+
+from users.mixins import AdminRequiredMixin
+
 from .forms import DoctorForm
 from .models import Doctor
 
@@ -31,14 +27,14 @@ class DoctorDetailView(DetailView):
         return Doctor.objects.filter(is_active=True)
 
 
-class DoctorCreateView(LoginRequiredMixin, CreateView):
+class DoctorCreateView(AdminRequiredMixin, CreateView):
     model = Doctor
     form_class = DoctorForm
     template_name = 'doctors/doctor_form.html'
     success_url = reverse_lazy('doctors:doctors_list')
 
 
-class DoctorUpdateView(LoginRequiredMixin, UpdateView):
+class DoctorUpdateView(AdminRequiredMixin, UpdateView):
     model = Doctor
     form_class = DoctorForm
     template_name = 'doctors/doctor_form.html'
@@ -47,7 +43,7 @@ class DoctorUpdateView(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy('doctors:doctors_list')
 
 
-class DoctorDeleteView(LoginRequiredMixin, DeleteView):
+class DoctorDeleteView(AdminRequiredMixin, DeleteView):
     model = Doctor
     template_name = 'doctors/doctor_confirm_delete.html'
     slug_field = 'slug'

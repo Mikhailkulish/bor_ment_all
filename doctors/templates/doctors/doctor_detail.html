@@ -23,11 +23,19 @@
                     <p>{{ doctor.bio|linebreaks }}</p>
                 {% endif %}
 
+                {% if user|is_admin %}
+                <a href="{% url 'appointments:appointment_by_doctor' doctor.slug %}"
+                   class="btn btn-primary mt-3">Записаться к врачу</a>
+                {% else %}
+                <a href="{% url 'users:login' %}?next={% url 'appointments:appointment_by_doctor' doctor.slug %}"
+                   class="btn btn-primary mt-3">Войти и записаться</a>
+                {% endif %}
+
                 <div class="mt-3">
                     <a href="{% url 'doctors:doctors_list' %}" class="btn btn-secondary">
                         Назад к врачам
                     </a>
-                    {% if user.is_authenticated %}
+                    {% if user|is_admin %}
                         <a href="{% url 'doctors:doctor_update' doctor.slug %}"
                            class="btn btn-outline-secondary">Редактировать</a>
                         <a href="{% url 'doctors:doctor_delete' doctor.slug %}"

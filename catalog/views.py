@@ -1,12 +1,8 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
-from django.views.generic import (
-    CreateView,
-    DeleteView,
-    DetailView,
-    ListView,
-    UpdateView,
-)
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+
+from users.mixins import AdminRequiredMixin
+
 from .forms import ServiceForm
 from .models import Service
 
@@ -31,14 +27,14 @@ class ServiceDetailView(DetailView):
         return Service.objects.filter(is_active=True)
 
 
-class ServiceCreateView(LoginRequiredMixin, CreateView):
+class ServiceCreateView(AdminRequiredMixin, CreateView):
     model = Service
     form_class = ServiceForm
     template_name = 'catalog/service_form.html'
     success_url = reverse_lazy('catalog:services_list')
 
 
-class ServiceUpdateView(LoginRequiredMixin, UpdateView):
+class ServiceUpdateView(AdminRequiredMixin, UpdateView):
     model = Service
     form_class = ServiceForm
     template_name = 'catalog/service_form.html'
@@ -47,7 +43,7 @@ class ServiceUpdateView(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy('catalog:services_list')
 
 
-class ServiceDeleteView(LoginRequiredMixin, DeleteView):
+class ServiceDeleteView(AdminRequiredMixin, DeleteView):
     model = Service
     template_name = 'catalog/service_confirm_delete.html'
     slug_field = 'slug'

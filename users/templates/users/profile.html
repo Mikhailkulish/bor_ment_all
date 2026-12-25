@@ -47,6 +47,13 @@
 
                 <hr class="my-4">
 
+                <h2 class="h5 mb-3">Мои записи на приём</h2>
+                <a href="{% url 'appointments:appointment_list' %}" class="btn btn-outline-primary">
+                    Открыть журнал записей
+                </a>
+
+                <hr class="my-4">
+
                 <form method="post" action="{% url 'users:logout' %}" class="d-inline">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-outline-danger">Выйти</button>

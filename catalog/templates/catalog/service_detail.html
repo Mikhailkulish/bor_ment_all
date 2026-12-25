@@ -24,9 +24,18 @@
             <p class="fs-4 fw-bold">Цена: {{ service.price }} ₽</p>
         {% endif %}
 
+        {% if user|is_admin %}
+        <a href="{% url 'appointments:appointment_by_service' service.slug %}"
+           class="btn btn-primary mt-3">Записаться на услугу</a>
+        {% else %}
+        <a href="{% url 'users:login' %}?next={% url 'appointments:appointment_by_service' service.slug %}"
+           class="btn btn-primary mt-3">Войти и записаться</a>
+        {% endif %}
+
         <a href="{% url 'catalog:services_list' %}" class="btn btn-secondary mt-3">
             Назад к услугам
         </a>
+
     </div>
 </section>
 {% endblock %}
