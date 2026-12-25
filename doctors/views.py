@@ -1,10 +1,20 @@
+from django.core.cache import cache
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
 
 from users.mixins import AdminRequiredMixin
 
 from .forms import DoctorForm
 from .models import Doctor
+
+
+CACHE_TIMEOUT = 300
 
 
 class DoctorListView(ListView):
@@ -13,7 +23,11 @@ class DoctorListView(ListView):
     context_object_name = 'doctors'
 
     def get_queryset(self):
-        return Doctor.objects.filter(is_active=True)
+        doctors = cache.get('doctors_list')
+        if doctors is None:
+            doctors = list(Doctor.objects.filter(is_active=True).values())
+            cache.set('doctors_list', doctors, timeout=300)
+        return doctors
 
 
 class DoctorDetailView(DetailView):
@@ -23,8 +37,14 @@ class DoctorDetailView(DetailView):
     slug_field = 'slug'
     slug_url_kwarg = 'slug'
 
-    def get_queryset(self):
-        return Doctor.objects.filter(is_active=True)
+    def get_object(self, queryset=None):
+        slug = self.kwargs.get(self.slug_url_kwarg)
+        key = f'doctor_detail_{slug}'
+        doctor = cache.get(key)
+        if doctor is None:
+            doctor = super().get_object(queryset)
+            cache.set(key, doctor, timeout=CACHE_TIMEOUT)
+        return doctor
 
 
 class DoctorCreateView(AdminRequiredMixin, CreateView):
@@ -32,6 +52,11 @@ class DoctorCreateView(AdminRequiredMixin, CreateView):
     form_class = DoctorForm
     template_name = 'doctors/doctor_form.html'
     success_url = reverse_lazy('doctors:doctors_list')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        cache.delete('doctors_list')
+        return response
 
 
 class DoctorUpdateView(AdminRequiredMixin, UpdateView):
@@ -42,6 +67,12 @@ class DoctorUpdateView(AdminRequiredMixin, UpdateView):
     slug_url_kwarg = 'slug'
     success_url = reverse_lazy('doctors:doctors_list')
 
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        cache.delete('doctors_list')
+        cache.delete(f'doctor_detail_{form.instance.slug}')
+        return response
+
 
 class DoctorDeleteView(AdminRequiredMixin, DeleteView):
     model = Doctor
@@ -49,3 +80,10 @@ class DoctorDeleteView(AdminRequiredMixin, DeleteView):
     slug_field = 'slug'
     slug_url_kwarg = 'slug'
     success_url = reverse_lazy('doctors:doctors_list')
+
+    def form_valid(self, form):
+        slug = self.object.slug
+        response = super().form_valid(form)
+        cache.delete('doctors_list')
+        cache.delete(f'doctor_detail_{slug}')
+        return response

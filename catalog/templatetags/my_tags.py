@@ -4,10 +4,12 @@ register = template.Library()
 
 
 @register.filter
-def media_filter(path):
-    if not path:
+def media_filter(value):
+    if not value:
         return ''
-    return path.url
+    if hasattr(value, 'url'):
+        return value.url
+    return f'/media/{value}'
 
 
 @register.filter
