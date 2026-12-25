@@ -10,7 +10,7 @@
         <h1 class="mb-3">{{ service.title }}</h1>
 
         {% if service.image %}
-            <img src="{{ service.image.url }}" class="img-fluid rounded mb-4"
+            <img src="{{ service.image|media_filter }}" class="img-fluid rounded mb-4"
                  alt="{{ service.title }}" style="max-height: 400px; object-fit: cover;">
         {% endif %}
 

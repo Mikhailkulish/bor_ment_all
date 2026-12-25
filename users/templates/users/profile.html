@@ -12,7 +12,7 @@
                 <h1 class="mb-4">Личный кабинет</h1>
 
                 {% if user.avatar %}
-                    <img src="{{ user.avatar.url }}" class="rounded-circle mb-3"
+                    <img src="{{ user.avatar|media_filter }}" class="rounded-circle mb-3"
                          alt="Аватар" width="120" height="120"
                          style="object-fit: cover;">
                 {% endif %}
