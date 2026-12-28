@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% load my_tags %}
+
+{% block title %}Удаление услуги — Bor Ment All{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="mb-4">Удалить услугу?</h1>
+        <p>Вы уверены, что хотите удалить <strong>{{ object.title }}</strong>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a href="{% url 'catalog:service_detail' object.slug %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

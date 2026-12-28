@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Все записи — Bor Ment All{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="mb-4">Все записи на приём</h1>
+
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Пациент</th>
+                        <th>Дата</th>
+                        <th>Время</th>
+                        <th>Услуга</th>
+                        <th>Врач</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.user.email }}</td>
+                            <td>{{ appointment.date }}</td>
+                            <td>{{ appointment.time }}</td>
+                            <td>{{ appointment.service|default:"—" }}</td>
+                            <td>{{ appointment.doctor|default:"—" }}</td>
+                            <td>{{ appointment.get_status_display }}</td>
+                            <td>
+                                <a href="{% url 'appointments:appointment_admin_update' appointment.pk %}"
+                                   class="btn btn-sm btn-outline-secondary">Редактировать</a>
+                                <a href="{% url 'appointments:appointment_admin_delete' appointment.pk %}"
+                                   class="btn btn-sm btn-outline-danger">Удалить</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7">Записей нет.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
